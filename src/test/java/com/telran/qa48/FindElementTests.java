@@ -45,5 +45,62 @@ public class FindElementTests {
         driver.findElement(By.id("root"));
         //by class name
         driver.findElement(By.className("mobile-header"));
+        //by link Text
+        driver.findElement(By.linkText("Let car work"));
+        //by partialLink
+        driver.findElement(By.partialLinkText("car"));
+    }
+    @Test
+    public void findElementByCssSelectorTest(){
+        //tagName==css
+        //driver.findElement(By.tagName"h1"));
+        driver.findElement(By.cssSelector("h1"));
+
+        //id->css(.)
+        //driver.findElement(By.id(root"));
+        driver.findElement(By.cssSelector("#root"));
+
+        //class name->css(.)
+        //driver.findElement(By.className(".mobile-header"));
+        driver.findElement(By.cssSelector(".mobile-header"));
+
+        //[attr = 'value']
+        driver.findElement(By.cssSelector("[href='/login']"));
+
+        //contains->*
+        driver.findElement(By.cssSelector("[href*='/let']"));
+        //start->^
+        driver.findElement(By.cssSelector("[href^='/le']"));
+        //end on->$
+        driver.findElement(By.cssSelector("[href$='work']"));
+        //tag+id
+        driver.findElement(By.cssSelector("div#root"));
+        //tag+class
+        driver.findElement(By.cssSelector("div.search-card"));
+        //tag+id+[attr=
+    }
+    //  //*[@attr='value']
+    @Test
+    public void findElementByXpath(){
+        //tab->xpath - //tag
+        //driver.findElement(By.tagName("//h1"));
+        driver.findElement(By.xpath("//h1"));
+
+        //id->xpath - //*[@id='value']
+        //driver.findElement(By.id("#root"));
+        driver.findElement(By.xpath("//div[@id='root']"));
+
+        //class name-> xpath //**[class='value']
+        //driver.findElement(By.className("mobile-header"));
+        driver.findElement(By.xpath("//div[@class='mobile-header']"));
+
+        //contains->//*[contains(.,'Text')]
+        driver.findElement(By.xpath("//h2[contains(.,'Yalla')]"));
+
+        //equal-> //*[text()='Text']
+        driver.findElement(By.xpath("//h2[text()='Type your data and hit Yalla!']"));
+        driver.findElement(By.xpath("//h2[.='Type your data and hit Yalla!']"));
+
+        //start-> //*[stars
     }
 }
